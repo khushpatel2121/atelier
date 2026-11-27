@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, type Variants } from "motion/react";
@@ -36,9 +36,17 @@ export default function Navbar() {
   // useState remembers whether the menu is open. Changing it re-renders the component.
   const [open, setOpen] = useState(false);
 
+  // Escape closes the menu (keyboard users, and some Android back gestures).
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
     <header className="absolute inset-x-0 top-0 z-30 overflow-x-clip text-white">
-      <div className="wrap relative flex items-center justify-between py-8">
+      <div className="wrap relative flex items-center justify-between py-6 md:py-8">
         <Link
           href="/"
           onClick={() => setOpen(false)}
@@ -66,14 +74,14 @@ export default function Navbar() {
               initial="closed"
               animate="open"
               exit="closed"
-              className="absolute inset-x-0 top-full flex flex-col items-center gap-4 bg-black/30 py-6 backdrop-blur-sm md:inset-x-auto md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:flex-row md:gap-9 md:bg-transparent md:py-0 md:backdrop-blur-none"
+              className="absolute inset-x-0 top-full flex flex-col items-center gap-0 bg-black/55 py-4 backdrop-blur-md md:inset-x-auto md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:flex-row md:gap-9 md:bg-transparent md:py-0 md:backdrop-blur-none"
             >
               {links.map((link) => (
                 <motion.span key={link.href} variants={linkVariants}>
                   <Link
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="text-sm font-light uppercase tracking-[0.25em] opacity-80 transition-opacity hover:opacity-100"
+                    className="block py-3 text-sm font-light uppercase tracking-[0.25em] opacity-90 transition-opacity hover:opacity-100 md:py-0 md:opacity-80"
                   >
                     {link.label}
                   </Link>
@@ -88,7 +96,7 @@ export default function Navbar() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className="relative z-10 flex h-8 w-8 flex-col items-center justify-center gap-[7px]"
+          className="relative z-10 -mr-2 flex h-11 w-11 flex-col items-center justify-center gap-[7px] md:mr-0 md:h-8 md:w-8"
         >
           <span
             className={`h-px w-7 bg-white transition-transform duration-300 ${open ? "translate-y-[4px] rotate-45" : ""}`}

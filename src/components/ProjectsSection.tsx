@@ -7,14 +7,10 @@ import { motion, useInView, useScroll, useTransform } from "motion/react";
 import Reveal from "@/components/ui/Reveal";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { EASE_WIPE } from "@/lib/motion";
-import { projects, type Project, type ProjectShape } from "@/data/projects";
+import { projects, type Project } from "@/data/projects";
 
-// Each shape is just a different border-radius + proportion on the image frame.
-const shapeClasses: Record<ProjectShape, string> = {
-  arch: "aspect-[3/4] rounded-t-[999px]", // doorway arch
-  rect: "aspect-[4/5]", // sharp rectangle
-  oval: "aspect-[3/4] rounded-[999px]", // tall oval / capsule
-};
+// Every card uses the same sharp 4:5 rectangle.
+const FRAME = "aspect-[4/5]";
 
 // Stagger the columns vertically so the grid reads as a collage, not a table.
 const offsets = ["md:mt-0", "md:mt-24", "md:mt-10"];
@@ -52,7 +48,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         transition={{ duration: 1.3, ease: EASE_WIPE, delay: (index % 3) * 0.12 }}
         className="relative z-10 mt-[3px]"
       >
-        <div className={`relative w-full overflow-hidden bg-ink/5 ${shapeClasses[project.shape]}`}>
+        <div className={`relative w-full overflow-hidden bg-ink/5 ${FRAME}`}>
           <motion.div style={{ y }} className="absolute inset-[-10%] transition-transform duration-[1200ms] ease-out group-hover:scale-105">
             <Image
               src={project.image}
@@ -98,7 +94,7 @@ export default function ProjectsSection() {
         <Reveal className="mb-16 flex items-end justify-between gap-6 md:mb-24">
           <div>
             <SectionLabel number="03">Work</SectionLabel>
-            <h2 className="font-serif text-2xl uppercase tracking-[0.4em]">Selected Projects</h2>
+            <h2 className="font-serif text-2xl uppercase tracking-[0.3em] md:tracking-[0.4em]">Selected Projects</h2>
           </div>
           <span className="font-serif text-lg tracking-widest text-ink/50">
             ({String(projects.length).padStart(2, "0")})

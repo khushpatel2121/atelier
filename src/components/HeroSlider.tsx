@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type { Slide } from "@/data/slides";
 
@@ -23,8 +23,30 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
 
   const slide = slides[index];
 
+  // Swipe support: remember where the finger went down, compare when it lifts.
+  // A swipe must be mostly horizontal, so normal vertical page scrolling still works.
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (dx < 0) next();
+      else prev();
+    }
+  };
+
   return (
-    <section className="relative h-svh w-full overflow-hidden bg-ink text-white">
+    <section
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+      className="relative h-svh w-full touch-pan-y overflow-hidden bg-ink text-white"
+    >
       {/* Track: all slides side by side; we slide it left by index * 100%. */}
       <div
         className="flex h-full transition-transform duration-[1400ms] ease-[cubic-bezier(0.76,0,0.24,1)]"

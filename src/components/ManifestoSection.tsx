@@ -23,7 +23,7 @@ export default function ManifestoSection() {
   const words = STATEMENT.split(" ");
 
   return (
-    <section ref={ref} id="philosophy" className="relative bg-sand py-24 md:py-40">
+    <section ref={ref} id="philosophy" className="relative bg-sand py-16 md:py-40">
       <div className="wrap grid gap-10 md:grid-cols-4 md:gap-0">
         <div>
           <SectionLabel number="02">Philosophy</SectionLabel>

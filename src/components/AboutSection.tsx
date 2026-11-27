@@ -11,10 +11,10 @@ export default function AboutSection() {
       className="relative z-10 -mt-10 rounded-t-[2.5rem] bg-sand md:-mt-14 md:rounded-t-[3.5rem]"
     >
       {/* 1 column on mobile, 4-column grid from md up (matches the page's hairline grid): 1 + 2 + 1. */}
-      <div className="wrap grid items-center gap-10 py-12 md:grid-cols-4 md:gap-0 md:py-0">
+      <div className="wrap grid items-center gap-8 py-12 md:grid-cols-4 md:gap-0 md:py-0">
         <Reveal className="md:pr-10">
           <SectionLabel number="01">Studio</SectionLabel>
-          <h2 className="font-serif text-2xl uppercase tracking-[0.4em]">About Us</h2>
+          <h2 className="font-serif text-2xl uppercase tracking-[0.3em] md:tracking-[0.4em]">About Us</h2>
         </Reveal>
 
         <Reveal
@@ -34,7 +34,7 @@ export default function AboutSection() {
           </p>
         </Reveal>
 
-        <Reveal y={0} delay={0.24} className="isolate flex bg-sand md:justify-end">
+        <Reveal y={0} delay={0.24} className="isolate -my-6 flex justify-center bg-sand md:my-0 md:justify-end">
           {/*
             Muted + playsInline + autoPlay is required for browsers to autoplay.
             Making the video's white flush with the section colour takes two steps:

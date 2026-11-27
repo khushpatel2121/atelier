@@ -40,8 +40,8 @@ export default function Footer() {
       />
 
       <div className="wrap relative py-20 md:py-28">
-        <div className="grid gap-16 md:grid-cols-4 md:gap-10">
-          <div className="md:col-span-2">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-14 md:grid-cols-4 md:gap-10">
+          <div className="col-span-2">
             <Image src="/brand/logo-white.png" alt="Atelier X Architects" width={900} height={280} className="h-12 w-auto opacity-90 md:h-14" />
             <p className="mt-10 max-w-sm font-serif text-2xl leading-snug text-sand/80 md:text-3xl">
               Quiet buildings, made with care, to last.
@@ -79,7 +79,7 @@ export default function Footer() {
                 <span aria-hidden className="absolute h-full w-px bg-sand/50" />
                 <span aria-hidden className="absolute h-2 w-2 animate-ping-slow rounded-full border border-sand/60" />
               </span>
-              <span>
+              <span className="break-words">
                 19.0760° N, 72.8777° E
                 <br />
                 Local time <StudioClock />
