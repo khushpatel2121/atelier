@@ -4,12 +4,11 @@ import StudioClock from "@/components/StudioClock";
 
 // Placeholder details: replace with the firm's real ones.
 const explore = [
-  { href: "/architecture", label: "Architecture" },
-  { href: "/design", label: "Design" },
-  { href: "/creative", label: "Creative" },
-  { href: "/videos", label: "Videos" },
-  { href: "/studio", label: "Studio" },
-  { href: "/press", label: "Press" },
+  { href: "/projects", label: "Projects" },
+  { href: "/about", label: "About Us" },
+  { href: "/media", label: "Media" },
+  { href: "/research", label: "Research" },
+  { href: "/contact", label: "Contact" },
 ];
 const connect = ["Instagram", "LinkedIn", "YouTube"];
 

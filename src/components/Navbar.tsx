@@ -6,12 +6,11 @@ import Link from "next/link";
 import { AnimatePresence, motion, type Variants } from "motion/react";
 
 const links = [
-  { href: "/architecture", label: "Architecture" },
-  { href: "/design", label: "Design" },
-  { href: "/creative", label: "Creative" },
-  { href: "/videos", label: "Videos" },
-  { href: "/studio", label: "Studio" },
-  { href: "/press", label: "Press" },
+  { href: "/projects", label: "Projects" },
+  { href: "/about", label: "About Us" },
+  { href: "/media", label: "Media" },
+  { href: "/research", label: "Research" },
+  { href: "/contact", label: "Contact" },
 ];
 
 // Variants: named animation states. The parent <nav> sets the state ("closed"/"open")
