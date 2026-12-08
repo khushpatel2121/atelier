@@ -14,7 +14,7 @@ export default function AboutSection() {
       <div className="wrap grid items-center gap-8 py-12 md:grid-cols-4 md:gap-0 md:py-0">
         <Reveal className="md:pr-10">
           <SectionLabel number="01">Studio</SectionLabel>
-          <h2 className="font-serif text-2xl uppercase tracking-[0.3em] md:tracking-[0.4em]">About Us</h2>
+          <h2 className="text-2xl uppercase tracking-[0.2em] md:tracking-[0.3em]">About Us</h2>
         </Reveal>
 
         <Reveal

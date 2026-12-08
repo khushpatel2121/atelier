@@ -3,13 +3,11 @@
 /*
   @theme is Tailwind v4's way to define design tokens.
   Each variable creates matching utility classes:
-    --font-serif  ->  font-serif
     --font-sans   ->  font-sans
     --color-sand  ->  bg-sand, text-sand, border-sand ...
 */
 @theme inline {
-  --font-sans: var(--font-jost);
-  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-montserrat);
   --color-sand: #f1ece5;
   --color-ink: #1c1a17;
   --color-line: rgb(28 26 23 / 0.15);
@@ -59,6 +57,14 @@ html.has-custom-cursor * {
 
 html {
   scroll-behavior: smooth;
+}
+
+/* No italics anywhere, and never let the browser fake one. */
+* {
+  font-style: normal !important;
+}
+body {
+  font-synthesis: none;
 }
 
 ::selection {

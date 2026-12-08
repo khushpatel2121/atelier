@@ -92,7 +92,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
           <p className="text-[11px] font-light uppercase tracking-[0.3em] text-white/70">
             {slide.location}
           </p>
-          <h2 className="mt-2 font-serif text-3xl tracking-wide sm:text-4xl">{slide.title}</h2>
+          <h2 className="mt-2 text-2xl tracking-wide sm:text-3xl">{slide.title}</h2>
           <p className="mt-4 text-sm font-light leading-6 text-white/85">{slide.description}</p>
         </div>
       </div>

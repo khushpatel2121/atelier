@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Jost } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import Cursor from "@/components/Cursor";
 import Footer from "@/components/Footer";
 import Loader from "@/components/Loader";
@@ -8,16 +8,12 @@ import "./globals.css";
 
 // next/font downloads the font at build time and self-hosts it (no layout shift).
 // `variable` exposes it as a CSS variable that our Tailwind theme picks up.
-const jost = Jost({
-  variable: "--font-jost",
+// One typeface for the whole site. No italic style is loaded, so italics can never appear.
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
-  weight: ["300", "400"],
-});
-
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["300", "400", "500", "600"],
+  style: ["normal"],
 });
 
 export const metadata: Metadata = {
@@ -31,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // before React loads, so the server and client markup differ on purpose.
     <html
       lang="en"
-      className={`${jost.variable} ${cormorant.variable}`}
+      className={montserrat.variable}
       suppressHydrationWarning
     >
       <head>
@@ -43,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="font-sans antialiased">
+      <body id="top" className="font-sans antialiased">
         <Cursor />
         <Loader />
         <Navbar />

@@ -124,7 +124,7 @@ export default function Loader() {
 
             <div className="absolute inset-x-0 bottom-8 flex items-end justify-between px-6 md:px-11">
               <span className="text-[11px] font-light uppercase tracking-[0.3em] text-white/40">Loading</span>
-              <span className="font-serif text-5xl font-light leading-none tabular-nums text-white/80 md:text-7xl">
+              <span className="text-4xl font-light leading-none tabular-nums text-white/80 md:text-6xl">
                 <motion.span>{rounded}</motion.span>
               </span>
             </div>

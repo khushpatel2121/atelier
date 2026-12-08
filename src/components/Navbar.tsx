@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, type Variants } from "motion/react";
 
 const links = [
@@ -10,6 +11,7 @@ const links = [
   { href: "/about", label: "About Us" },
   { href: "/media", label: "Media" },
   { href: "/research", label: "Research" },
+  { href: "/testimonials", label: "Testimonials" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -36,6 +38,9 @@ export default function Navbar() {
   // useState remembers whether the menu is open. Changing it re-renders the component.
   const [open, setOpen] = useState(false);
 
+  // The home page sits on a photo (white text); every other page sits on sand (dark text).
+  const dark = usePathname() !== "/";
+
   // Escape closes the menu (keyboard users, and some Android back gestures).
   useEffect(() => {
     if (!open) return;
@@ -45,7 +50,7 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header className="absolute inset-x-0 top-0 z-30 overflow-x-clip text-white">
+    <header className={`absolute inset-x-0 top-0 z-30 overflow-x-clip ${dark ? "text-ink" : "text-white"}`}>
       <div className="wrap relative flex items-center justify-between py-6 md:py-8">
         <Link
           href="/"
@@ -53,7 +58,7 @@ export default function Navbar() {
           aria-label="Atelier X Architects, home"
         >
           <Image
-            src="/brand/logo-white.png"
+            src={dark ? "/brand/logo.png" : "/brand/logo-white.png"}
             alt="Atelier X Architects"
             width={900}
             height={280}
@@ -74,7 +79,7 @@ export default function Navbar() {
               initial="closed"
               animate="open"
               exit="closed"
-              className="absolute inset-x-0 top-full flex flex-col items-center gap-0 bg-black/55 py-4 backdrop-blur-md md:inset-x-auto md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:flex-row md:gap-9 md:bg-transparent md:py-0 md:backdrop-blur-none"
+              className={`absolute inset-x-0 top-full flex flex-col items-center gap-0 py-4 backdrop-blur-md ${dark ? "bg-sand/90" : "bg-black/55"} md:inset-x-auto md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:flex-row md:gap-9 md:!bg-transparent md:py-0 md:backdrop-blur-none`}
             >
               {links.map((link) => (
                 <motion.span key={link.href} variants={linkVariants}>
@@ -99,10 +104,10 @@ export default function Navbar() {
           className="relative z-10 -mr-2 flex h-11 w-11 flex-col items-center justify-center gap-[7px] md:mr-0 md:h-8 md:w-8"
         >
           <span
-            className={`h-px w-7 bg-white transition-transform duration-300 ${open ? "translate-y-[4px] rotate-45" : ""}`}
+            className={`h-px w-7 ${dark ? "bg-ink" : "bg-white"} transition-transform duration-300 ${open ? "translate-y-[4px] rotate-45" : ""}`}
           />
           <span
-            className={`h-px w-7 bg-white transition-transform duration-300 ${open ? "-translate-y-[4px] -rotate-45" : ""}`}
+            className={`h-px w-7 ${dark ? "bg-ink" : "bg-white"} transition-transform duration-300 ${open ? "-translate-y-[4px] -rotate-45" : ""}`}
           />
         </button>
       </div>

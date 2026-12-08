@@ -28,7 +28,7 @@ export default function ManifestoSection() {
         <div>
           <SectionLabel number="02">Philosophy</SectionLabel>
         </div>
-        <p className="font-serif text-3xl leading-[1.25] md:col-span-3 md:pl-0 md:text-5xl lg:text-6xl">
+        <p className="text-2xl font-light leading-[1.3] md:col-span-3 md:pl-0 md:text-4xl lg:text-5xl">
           {words.map((w, i) => (
             <Word key={i} word={w} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />
           ))}
