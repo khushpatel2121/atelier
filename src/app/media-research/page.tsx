@@ -1,3 +1,4 @@
+import ArrowUpRight from "@/components/ui/ArrowUpRight";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
@@ -38,7 +39,7 @@ export default function MediaResearchPage() {
                 <span className="text-base font-light leading-snug transition-transform duration-500 group-hover:translate-x-1 md:text-lg">
                   {p.title}
                 </span>
-                <span aria-hidden className="hidden text-lg opacity-0 transition-opacity duration-500 group-hover:opacity-100 sm:block">↗</span>
+                <span aria-hidden className="hidden text-lg opacity-0 transition-opacity duration-500 group-hover:opacity-100 sm:block"><ArrowUpRight /></span>
               </a>
               {p.project && (
                 <Link href={`/projects/${p.project}`} className="-mt-2 mb-4 inline-block text-xs font-light uppercase tracking-[0.2em] text-ink/50 transition-colors hover:text-ink sm:ml-[15rem]">
@@ -69,7 +70,7 @@ export default function MediaResearchPage() {
                 data-preview-title={p.title}
                 data-preview-source={p.kind}
                 className="self-start border-b border-ink pb-1 text-xs font-light uppercase tracking-[0.25em] transition-opacity hover:opacity-60">
-                {p.cta} ↗
+                {p.cta} <ArrowUpRight className="ml-1" />
               </a>
             </li>
           ))}

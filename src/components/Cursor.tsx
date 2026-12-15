@@ -1,5 +1,6 @@
 "use client";
 
+import ArrowUpRight from "@/components/ui/ArrowUpRight";
 import { useEffect, useState } from "react";
 import { m, useMotionValue, useSpring } from "motion/react";
 
@@ -112,7 +113,7 @@ export default function Cursor() {
                 <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink/60">{preview?.source}</p>
                 <p className="mt-2 line-clamp-3 text-[17px] font-normal normal-case leading-snug tracking-normal">{preview?.title}</p>
               </div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink/60">Open ↗</p>
+              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink/60">Open <ArrowUpRight /></p>
             </div>
           </m.div>
           <m.span

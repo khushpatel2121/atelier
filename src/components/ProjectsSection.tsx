@@ -1,3 +1,4 @@
+import ArrowUpRight from "@/components/ui/ArrowUpRight";
 import Link from "next/link";
 import ProjectTile from "@/components/ProjectTile";
 import { projects as all } from "@/data/projects";
@@ -23,7 +24,7 @@ export default function ProjectsSection() {
             href="/projects"
             className="py-2 text-[0.65rem] font-light uppercase tracking-[0.25em] text-ink/60 transition-colors hover:text-ink md:py-0 md:text-xs"
           >
-            View all ↗
+            View all <ArrowUpRight className="ml-1" />
           </Link>
         </div>
 
