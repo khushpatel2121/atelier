@@ -64,7 +64,7 @@ export default function AboutPage() {
           </p>
         </div>
         <div className="isolate mt-8 flex justify-start bg-sand">
-          <LazyVideo src="/brand/about.mp4" label="Animated architectural massing diagram" className="block h-auto w-full max-w-md brightness-[1.02] mix-blend-multiply" />
+          <LazyVideo src="/brand/about.mp4" poster="/brand/about-poster.jpg" ratio="720 / 804" label="Animated architectural massing diagram" className="block h-auto w-full max-w-md brightness-[1.02] mix-blend-multiply" />
         </div>
       </Block>
 

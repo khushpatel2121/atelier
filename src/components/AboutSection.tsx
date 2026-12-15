@@ -45,7 +45,7 @@ export default function AboutSection() {
             The wrapper is `isolate` with its own background, so the blend always has
             the right colour to work against.
           */}
-          <LazyVideo src="/brand/about.mp4" label="Animated architectural massing diagram" className="block h-auto w-full max-w-md brightness-[1.02] mix-blend-multiply" />
+          <LazyVideo src="/brand/about.mp4" poster="/brand/about-poster.jpg" ratio="720 / 804" label="Animated architectural massing diagram" className="block h-auto w-full max-w-md brightness-[1.02] mix-blend-multiply" />
         </Reveal>
       </div>
     </section>
