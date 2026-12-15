@@ -78,14 +78,14 @@ export default function Navbar() {
               initial="closed"
               animate="open"
               exit="closed"
-              className={`absolute inset-x-0 top-full flex flex-col items-center gap-0 py-4 backdrop-blur-md ${dark ? "bg-sand/90" : "bg-black/55"} md:inset-x-auto md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:flex-row md:gap-9 md:!bg-transparent md:py-0 md:backdrop-blur-none`}
+              className={`absolute inset-x-0 top-full flex flex-col items-center gap-0 py-4 backdrop-blur-md md:hidden ${dark ? "bg-sand/90" : "bg-black/55"}`}
             >
               {links.map((link) => (
                 <m.span key={link.href} variants={linkVariants}>
                   <Link
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="block py-3 text-sm font-light uppercase tracking-[0.25em] opacity-90 transition-opacity hover:opacity-100 md:py-0 md:opacity-80"
+                    className="block py-3 text-sm font-light uppercase tracking-[0.25em] opacity-90 transition-opacity hover:opacity-100"
                   >
                     {link.label}
                   </Link>
@@ -95,12 +95,25 @@ export default function Navbar() {
           )}
         </AnimatePresence>
 
+        {/* Desktop: links are always visible, no hamburger. */}
+        <nav aria-label="Main" className="hidden items-center gap-10 md:flex">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-sm font-light uppercase tracking-[0.25em] opacity-80 transition-opacity hover:opacity-100"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
         <button
           type="button"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className="relative z-10 -mr-2 flex h-11 w-11 flex-col items-center justify-center gap-[7px] md:mr-0 md:h-8 md:w-8"
+          className="relative z-10 -mr-2 flex h-11 w-11 flex-col items-center justify-center gap-[7px] md:hidden"
         >
           <span
             className={`h-px w-7 ${dark ? "bg-ink" : "bg-white"} transition-transform duration-300 ${open ? "translate-y-[4px] rotate-45" : ""}`}
