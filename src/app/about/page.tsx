@@ -1,3 +1,4 @@
+import LazyVideo from "@/components/LazyVideo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -63,16 +64,7 @@ export default function AboutPage() {
           </p>
         </div>
         <div className="isolate mt-8 flex justify-start bg-sand">
-          <video
-            src="/brand/about.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label="Animated architectural massing diagram"
-            className="block h-auto w-full max-w-md brightness-[1.02] mix-blend-multiply"
-          />
+          <LazyVideo src="/brand/about.mp4" label="Animated architectural massing diagram" className="block h-auto w-full max-w-md brightness-[1.02] mix-blend-multiply" />
         </div>
       </Block>
 

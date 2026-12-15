@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, type Variants } from "motion/react";
+import { AnimatePresence, m, type Variants } from "motion/react";
 
 const links = [
   { href: "/projects", label: "Projects" },
@@ -61,6 +61,7 @@ export default function Navbar() {
             width={900}
             height={280}
             priority
+            sizes="(min-width: 768px) 180px, 140px"
             className="h-11 w-auto md:h-14"
           />
         </Link>
@@ -71,7 +72,7 @@ export default function Navbar() {
         */}
         <AnimatePresence>
           {open && (
-            <motion.nav
+            <m.nav
               aria-label="Main"
               variants={navVariants}
               initial="closed"
@@ -80,7 +81,7 @@ export default function Navbar() {
               className={`absolute inset-x-0 top-full flex flex-col items-center gap-0 py-4 backdrop-blur-md ${dark ? "bg-sand/90" : "bg-black/55"} md:inset-x-auto md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:flex-row md:gap-9 md:!bg-transparent md:py-0 md:backdrop-blur-none`}
             >
               {links.map((link) => (
-                <motion.span key={link.href} variants={linkVariants}>
+                <m.span key={link.href} variants={linkVariants}>
                   <Link
                     href={link.href}
                     onClick={() => setOpen(false)}
@@ -88,9 +89,9 @@ export default function Navbar() {
                   >
                     {link.label}
                   </Link>
-                </motion.span>
+                </m.span>
               ))}
-            </motion.nav>
+            </m.nav>
           )}
         </AnimatePresence>
 

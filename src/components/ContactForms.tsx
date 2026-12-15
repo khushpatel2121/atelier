@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { contact } from "@/data/contact";
 import { EASE_OUT } from "@/lib/motion";
 
@@ -153,13 +153,13 @@ export default function ContactForms() {
             className={`relative pb-3 text-sm transition-opacity duration-500 md:text-base ${tab === t.id ? "opacity-100" : "opacity-45 hover:opacity-80"}`}
           >
             {t.label}
-            {tab === t.id && <motion.span layoutId="contact-tab" className="absolute inset-x-0 -bottom-px h-0.5 bg-ink" />}
+            <span aria-hidden className={`absolute inset-x-0 -bottom-px h-0.5 origin-left bg-ink transition-transform duration-500 ${tab === t.id ? "scale-x-100" : "scale-x-0"}`} />
           </button>
         ))}
       </div>
 
       <AnimatePresence mode="wait">
-        <motion.div
+        <m.div
           key={tab}
           role="tabpanel"
           id={`panel-${tab}`}
@@ -170,7 +170,7 @@ export default function ContactForms() {
           transition={{ duration: 0.35, ease: EASE_OUT }}
         >
           {tab === "client" ? <ClientForm /> : <WorkForm />}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </div>
   );

@@ -42,7 +42,7 @@ export default function Footer() {
       <div className="wrap relative py-20 md:py-28">
         <div className="grid grid-cols-2 gap-x-6 gap-y-14 md:grid-cols-4 md:gap-10">
           <div className="col-span-2">
-            <Image src="/brand/logo-white.png" alt="Atelier X Architects" width={900} height={280} className="h-12 w-auto opacity-90 md:h-14" />
+            <Image src="/brand/logo-white.png" alt="Atelier X Architects" width={900} height={280} sizes="180px" className="h-12 w-auto opacity-90 md:h-14" />
             <p className="mt-10 max-w-sm text-xl font-light leading-snug text-sand/80 md:text-2xl">
               Quiet buildings, made with care, to last.
             </p>

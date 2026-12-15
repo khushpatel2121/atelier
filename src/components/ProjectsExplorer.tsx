@@ -26,7 +26,7 @@ export default function ProjectsExplorer() {
 
         <div key={category} className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-8 md:gap-y-14">
           {list.map((project, i) => (
-            <ProjectTile key={project.slug} project={project} index={i} aspect="aspect-[4/3]" />
+            <ProjectTile key={project.slug} project={project} index={i} aspect="aspect-[4/3]" eager={i < 6} />
           ))}
         </div>
       </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import Cursor from "@/components/Cursor";
+import MotionProvider from "@/components/MotionProvider";
 import Footer from "@/components/Footer";
 import Loader from "@/components/Loader";
 import Navbar from "@/components/Navbar";
@@ -12,7 +13,7 @@ import "./globals.css";
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500"],
   style: ["normal"],
 });
 
@@ -40,11 +41,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body id="top" className="font-sans antialiased">
-        <Cursor />
-        <Loader />
-        <Navbar />
-        {children}
-        <Footer />
+        <MotionProvider>
+          <Cursor />
+          <Loader />
+          <Navbar />
+          {children}
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

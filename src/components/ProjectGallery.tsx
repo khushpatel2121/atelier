@@ -63,42 +63,22 @@ export default function ProjectGallery({ images, title }: { images: ProjectImage
 
   return (
     <>
-      {/* Phones: a two-column grid. Wide photos span both columns at their true shape; upright photos
-          sit in pairs (gently cropped to one shape so the pairs line up). */}
-      <div className="grid grid-cols-2 gap-2 md:hidden">
-        {images.map((img, index) => {
-          const wide = img.w / img.h >= 1.15;
-          return (
-            <button
-              key={img.src}
-              type="button"
-              onClick={() => setOpen(index)}
-              aria-label={`Open image ${index + 1} of ${title}`}
-              style={wide ? { aspectRatio: `${img.w} / ${img.h}` } : undefined}
-              className={`relative block w-full overflow-hidden bg-ink/5 ${wide ? "col-span-2" : "aspect-[4/5]"}`}
-            >
-              <Image
-                src={img.src}
-                alt={`${title}, image ${index + 1}`}
-                fill
-                sizes={wide ? "100vw" : "50vw"}
-                className="object-cover"
-              />
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Desktop: justified rows. */}
-      <div className="hidden flex-col gap-4 md:flex">
+      {/* One set of images that re-flows by screen size (no duplicate copies to download).
+          Phones: a two-column grid: wide photos span both columns at their true shape, upright photos
+          sit in pairs (gently cropped to one shape so pairs line up). Each row wrapper uses `contents`,
+          so on phones its images join the grid directly.
+          Desktop: the wrappers become flex rows (justified: one height per row, nothing cropped). */}
+      <div className="grid grid-cols-2 gap-2 md:flex md:flex-col md:gap-4">
         {rows.map((row, ri) => {
           // An under-filled last row keeps the same image scale by leaving empty space at the end.
           const isLast = ri === rows.length - 1;
           const spacer = isLast && row.items.length > 1 && row.sum < 2.2 ? 2.2 - row.sum : 0;
           return (
-            <div key={ri} className="flex flex-row gap-4">
+            <div key={ri} className="contents md:flex md:flex-row md:gap-4">
               {row.items.map(({ img, index }) => {
                 const ar = img.w / img.h;
+                const wide = ar >= 1.15;
+                const pct = Math.max(20, Math.round((ar / Math.max(row.sum, 2.2)) * 92));
                 return (
                   <button
                     key={img.src}
@@ -106,20 +86,23 @@ export default function ProjectGallery({ images, title }: { images: ProjectImage
                     onClick={() => setOpen(index)}
                     aria-label={`Open image ${index + 1} of ${title}`}
                     data-cursor="View"
-                    style={{ aspectRatio: `${img.w} / ${img.h}`, ["--ar" as string]: ar }}
-                    className="group relative block w-auto overflow-hidden bg-ink/5 [flex:var(--ar)_1_0]"
+                    style={{ ["--ar" as string]: ar }}
+                    className={`group relative block w-full overflow-hidden bg-ink/5 md:w-auto md:aspect-[var(--ar)] md:[flex:var(--ar)_1_0] ${
+                      wide ? "col-span-2 aspect-[var(--ar)]" : "aspect-[4/5]"
+                    }`}
                   >
                     <Image
                       src={img.src}
                       alt={`${title}, image ${index + 1}`}
                       fill
-                      sizes={`${Math.max(20, Math.round((ar / Math.max(row.sum, 2.2)) * 92))}vw`}
+                      priority={index === 0}
+                      sizes={`(min-width: 768px) ${pct}vw, ${wide ? "100vw" : "50vw"}`}
                       className="object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                     />
                   </button>
                 );
               })}
-              {spacer > 0 && <div aria-hidden style={{ flex: `${spacer} 1 0` }} />}
+              {spacer > 0 && <div aria-hidden className="hidden md:block" style={{ flex: `${spacer} 1 0` }} />}
             </div>
           );
         })}

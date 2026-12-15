@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useMotionValue, useSpring } from "motion/react";
+import { m, useMotionValue, useSpring } from "motion/react";
 
 type Mode = "default" | "link" | "label" | "preview";
 type Preview = { title: string; source: string; image?: string };
@@ -81,8 +81,8 @@ export default function Cursor() {
       className="pointer-events-none fixed inset-0 z-[100] hidden [@media(hover:hover)_and_(pointer:fine)]:block"
     >
       {/* Ring: a dark outline with a white halo (visible on light, dark and mid-tone backgrounds alike); over project cards it becomes a solid dark bubble with a label. */}
-      <motion.div style={{ x: ringX, y: ringY, opacity }} className="absolute left-0 top-0">
-        <motion.div
+      <m.div style={{ x: ringX, y: ringY, opacity }} className="absolute left-0 top-0">
+        <m.div
           animate={
             isPreview
               ? { width: cardW, height: cardH, x: cardW / 2 + 20, y: cardH / 2 + 20, borderRadius: 6 }
@@ -98,7 +98,7 @@ export default function Cursor() {
           }`}
         >
           {/* Preview content fades in once the card has grown. */}
-          <motion.div
+          <m.div
             animate={{ opacity: isPreview ? 1 : 0 }}
             transition={{ duration: 0.25, delay: isPreview ? 0.12 : 0 }}
             className="absolute inset-0 flex flex-col"
@@ -114,25 +114,25 @@ export default function Cursor() {
               </div>
               <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink/60">Open ↗</p>
             </div>
-          </motion.div>
-          <motion.span
+          </m.div>
+          <m.span
             animate={{ opacity: mode === "label" ? 1 : 0 }}
             transition={{ duration: 0.3 }}
             className="text-[9px] font-normal uppercase tracking-[0.25em]"
           >
             {label}
-          </motion.span>
-        </motion.div>
-      </motion.div>
+          </m.span>
+        </m.div>
+      </m.div>
 
       {/* Dot: disappears over links and cards so only the ring speaks there, but stays at the pointer while a preview is open so you can always see exactly where you are pointing. */}
-      <motion.div style={{ x: dotX, y: dotY, opacity }} className="absolute left-0 top-0">
-        <motion.div
+      <m.div style={{ x: dotX, y: dotY, opacity }} className="absolute left-0 top-0">
+        <m.div
           animate={{ scale: mode === "default" || mode === "preview" ? 1 : 0, opacity: mode === "default" || mode === "preview" ? 1 : 0 }}
           transition={{ duration: 0.3 }}
           className="-translate-x-1/2 -translate-y-1/2 h-[7px] w-[7px] rounded-full bg-ink shadow-[0_0_0_1.5px_rgba(255,255,255,0.95)]"
         />
-      </motion.div>
+      </m.div>
     </div>
   );
 }

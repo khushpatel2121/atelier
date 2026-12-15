@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "motion/react";
+import { AnimatePresence, animate, m, useMotionValue, useTransform } from "motion/react";
 import { EASE_WIPE } from "@/lib/motion";
 
 const STORAGE_KEY = "atelier-loaded";
-const MIN_DURATION_MS = 3000;
+const MIN_DURATION_MS = 1400;
 
 // A building elevation, drawn stroke by stroke. Each entry is [path, delay in seconds].
 const DRAWING: [string, number][] = [
@@ -67,19 +67,19 @@ export default function Loader() {
       {!done && (
         // `site-loader` lets globals.css hide us instantly for repeat visits.
         // AnimatePresence waits for every child's `exit` below before removing this wrapper.
-        <motion.div className="site-loader fixed inset-0 z-50" exit={{ opacity: 1 }}>
+        <m.div className="site-loader fixed inset-0 z-50" exit={{ opacity: 1 }}>
           {/* Two door panels. On exit they slide apart, revealing the page. */}
-          <motion.div
+          <m.div
             className="absolute inset-y-0 left-0 w-1/2 bg-ink"
             exit={{ x: "-100%", transition: { duration: 1.1, ease: EASE_WIPE, delay: 0.45 } }}
           />
-          <motion.div
+          <m.div
             className="absolute inset-y-0 right-0 w-1/2 bg-ink"
             exit={{ x: "100%", transition: { duration: 1.1, ease: EASE_WIPE, delay: 0.45 } }}
           />
 
           {/* Content sits above the panels and fades out first. */}
-          <motion.div
+          <m.div
             className="absolute inset-0 flex flex-col items-center justify-center text-white"
             exit={{ opacity: 0, transition: { duration: 0.4 } }}
           >
@@ -94,7 +94,7 @@ export default function Loader() {
               aria-hidden
             >
               {DRAWING.map(([d, delay]) => (
-                <motion.path
+                <m.path
                   key={d}
                   d={d}
                   initial={{ pathLength: 0, opacity: 0 }}
@@ -103,7 +103,7 @@ export default function Loader() {
                 />
               ))}
               {/* A small sun that rises behind the tower. */}
-              <motion.circle
+              <m.circle
                 cx="262"
                 cy="44"
                 r="10"
@@ -113,23 +113,23 @@ export default function Loader() {
               />
             </svg>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 1.6, ease: "easeOut" }}
               className="mt-12"
             >
-              <Image src="/brand/logo-white.png" alt="Atelier X Architects" width={900} height={280} priority className="h-12 w-auto sm:h-14" />
-            </motion.div>
+              <Image src="/brand/logo-white.png" alt="Atelier X Architects" width={900} height={280} priority sizes="180px" className="h-12 w-auto sm:h-14" />
+            </m.div>
 
             <div className="absolute inset-x-0 bottom-8 flex items-end justify-between px-6 md:px-11">
               <span className="text-[11px] font-light uppercase tracking-[0.3em] text-white/40">Loading</span>
               <span className="text-4xl font-light leading-none tabular-nums text-white/80 md:text-6xl">
-                <motion.span>{rounded}</motion.span>
+                <m.span>{rounded}</m.span>
               </span>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

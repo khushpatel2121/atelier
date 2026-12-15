@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { m, useScroll, useTransform, type MotionValue } from "motion/react";
 import SectionLabel from "@/components/ui/SectionLabel";
 
 const STATEMENT =
@@ -11,9 +11,9 @@ const STATEMENT =
 function Word({ word, range, progress }: { word: string; range: [number, number]; progress: MotionValue<number> }) {
   const opacity = useTransform(progress, range, [0.15, 1]);
   return (
-    <motion.span style={{ opacity }} className="mr-[0.25em] inline-block">
+    <m.span style={{ opacity }} className="mr-[0.25em] inline-block">
       {word}
-    </motion.span>
+    </m.span>
   );
 }
 

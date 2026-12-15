@@ -1,3 +1,4 @@
+import LazyVideo from "@/components/LazyVideo";
 import Reveal from "@/components/ui/Reveal";
 import SectionLabel from "@/components/ui/SectionLabel";
 
@@ -44,16 +45,7 @@ export default function AboutSection() {
             The wrapper is `isolate` with its own background, so the blend always has
             the right colour to work against.
           */}
-          <video
-            src="/brand/about.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label="Animated architectural massing diagram"
-            className="block h-auto w-full max-w-md brightness-[1.02] mix-blend-multiply"
-          />
+          <LazyVideo src="/brand/about.mp4" label="Animated architectural massing diagram" className="block h-auto w-full max-w-md brightness-[1.02] mix-blend-multiply" />
         </Reveal>
       </div>
     </section>
