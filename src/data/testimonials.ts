@@ -1,17 +1,12 @@
-// PLACEHOLDER CONTENT: replace every quote, name and project with real client feedback
-// (with permission) before launch. Used by the home page section and /testimonials.
-export type Testimonial = { quote: string; name: string; project: string };
+// PLACEHOLDER CONTENT: replace every quote and name with real client feedback (with permission)
+// before launch. Shown only in the home page section.
+export type Testimonial = { quote: string; name: string; project: string; href: string };
 
 export const testimonials: Testimonial[] = [
-  {
-    quote:
-      "Placeholder testimonial. Replace this with a real quote from a client about the whole experience of working with the studio, from the first conversation to moving in.",
-    name: "Client name",
-    project: "Residence One, Mumbai",
-  },
-  { quote: "Placeholder quote about how well the studio listened and understood the brief.", name: "Client name", project: "Garden Pavilion, Pune" },
-  { quote: "Placeholder quote about attention to detail and the quality of the finished building.", name: "Client name", project: "The Loft, Bengaluru" },
-  { quote: "Placeholder quote about communication, timelines and how smooth the process felt.", name: "Client name", project: "Stone House, Goa" },
-  { quote: "Placeholder quote about the calm, considered way the space feels to live in every day.", name: "Client name", project: "Skyline Tower, Hyderabad" },
-  { quote: "Placeholder quote about how the team handled changes and solved problems on site.", name: "Client name", project: "Coastal Studio, Kochi" },
+  { quote: "Placeholder quote about how well the studio listened and understood our brief from the very first meeting.", name: "Client name", project: "The Green Gable", href: "/projects/the-green-gable" },
+  { quote: "Placeholder quote about the attention to detail and the quality of the finished home.", name: "Client name", project: "Navyanjali Farm", href: "/projects/navyanjali-farm" },
+  { quote: "Placeholder quote about clear communication, honest timelines and how smooth the process felt.", name: "Client name", project: "The Ochre", href: "/projects/the-ochre" },
+  { quote: "Placeholder quote about the calm, considered way the space feels to live in every day.", name: "Client name", project: "D Residence", href: "/projects/d-residence" },
+  { quote: "Placeholder quote about the studio's care with materials, light and budget.", name: "Client name", project: "AXA Office", href: "/projects/axa-office" },
+  { quote: "Placeholder quote about how the team handled changes and solved problems on site.", name: "Client name", project: "Gajra Residence", href: "/projects/gajra-residence" },
 ];

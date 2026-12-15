@@ -3,13 +3,15 @@
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 
-type Mode = "default" | "link" | "label";
+type Mode = "default" | "link" | "label" | "preview";
+type Preview = { title: string; source: string; image?: string };
 
 // Two layers: a tiny dot that follows closely, and a soft ring that drifts behind it.
 // The gap between them is what makes the movement feel fluid rather than mechanical.
 export default function Cursor() {
   const [mode, setMode] = useState<Mode>("default");
   const [label, setLabel] = useState("");
+  const [preview, setPreview] = useState<Preview | null>(null);
 
   const mx = useMotionValue(-100);
   const my = useMotionValue(-100);
@@ -34,7 +36,16 @@ export default function Cursor() {
     const over = (e: MouseEvent) => {
       const el = e.target as Element | null;
       const labelled = el?.closest<HTMLElement>("[data-cursor]");
-      if (labelled) {
+      const previewEl = el?.closest<HTMLElement>("[data-preview-title]");
+      if (previewEl) {
+        // The cursor turns into a small preview card for this link.
+        setPreview({
+          title: previewEl.dataset.previewTitle ?? "",
+          source: previewEl.dataset.previewSource ?? "",
+          image: previewEl.dataset.previewImage || undefined,
+        });
+        setMode("preview");
+      } else if (labelled) {
         setLabel(labelled.dataset.cursor ?? "");
         setMode("label");
       } else if (el?.closest("a, button")) {
@@ -56,7 +67,12 @@ export default function Cursor() {
     };
   }, [mx, my, opacity]);
 
+  const isPreview = mode === "preview" && preview;
   const ringSize = mode === "label" ? 76 : mode === "link" ? 46 : 30;
+  // The preview card is anchored just below and right of the pointer (not centred on it, so the
+  // link text stays readable).
+  const cardW = 340;
+  const cardH = preview?.image ? 300 : 168;
   const ease = { type: "spring", stiffness: 220, damping: 26 } as const;
 
   return (
@@ -64,33 +80,57 @@ export default function Cursor() {
       aria-hidden
       className="pointer-events-none fixed inset-0 z-[100] hidden [@media(hover:hover)_and_(pointer:fine)]:block"
     >
-      {/* Ring: thin outline by default, a soft frosted bubble with a label over project cards. */}
+      {/* Ring: a dark outline with a white halo (visible on light, dark and mid-tone backgrounds alike); over project cards it becomes a solid dark bubble with a label. */}
       <motion.div style={{ x: ringX, y: ringY, opacity }} className="absolute left-0 top-0">
         <motion.div
-          animate={{ width: ringSize, height: ringSize }}
+          animate={
+            isPreview
+              ? { width: cardW, height: cardH, x: cardW / 2 + 20, y: cardH / 2 + 20, borderRadius: 6 }
+              : { width: ringSize, height: ringSize, x: 0, y: 0, borderRadius: 999 }
+          }
           transition={ease}
-          className={`-translate-x-1/2 -translate-y-1/2 flex items-center justify-center rounded-full transition-[background-color,border-color,backdrop-filter] duration-500 ${
-            mode === "label"
-              ? "border border-white/50 bg-black/35 text-white backdrop-blur-[3px]"
-              : "border border-white/70 mix-blend-difference"
+          className={`-translate-x-1/2 -translate-y-1/2 flex items-center justify-center overflow-hidden transition-[background-color,border-color,backdrop-filter] duration-500 ${
+            isPreview
+              ? "border border-ink/15 bg-white text-ink shadow-[0_12px_40px_rgba(0,0,0,0.22)]"
+              : mode === "label"
+              ? "border border-white bg-ink text-white shadow-[0_0_0_1.5px_rgba(0,0,0,0.35),0_4px_16px_rgba(0,0,0,0.25)]"
+              : "border-[1.5px] border-ink shadow-[0_0_0_1.5px_rgba(255,255,255,0.9)]"
           }`}
         >
+          {/* Preview content fades in once the card has grown. */}
+          <motion.div
+            animate={{ opacity: isPreview ? 1 : 0 }}
+            transition={{ duration: 0.25, delay: isPreview ? 0.12 : 0 }}
+            className="absolute inset-0 flex flex-col"
+          >
+            {preview?.image && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={preview.image} alt="" className="h-[58%] w-full object-cover" />
+            )}
+            <div className="flex flex-1 flex-col justify-between p-5 text-left">
+              <div>
+                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink/60">{preview?.source}</p>
+                <p className="mt-2 line-clamp-3 text-[17px] font-normal normal-case leading-snug tracking-normal">{preview?.title}</p>
+              </div>
+              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink/60">Open ↗</p>
+            </div>
+          </motion.div>
           <motion.span
             animate={{ opacity: mode === "label" ? 1 : 0 }}
             transition={{ duration: 0.3 }}
-            className="text-[9px] font-light uppercase tracking-[0.25em]"
+            className="text-[9px] font-normal uppercase tracking-[0.25em]"
           >
             {label}
           </motion.span>
         </motion.div>
       </motion.div>
 
-      {/* Dot: disappears over links and cards so only the ring speaks there. */}
+      {/* Dot: disappears over links and cards so only the ring speaks there, but stays at the pointer while a preview is open so you can always see exactly where you are pointing. */}
       <motion.div style={{ x: dotX, y: dotY, opacity }} className="absolute left-0 top-0">
         <motion.div
-          animate={{ scale: mode === "default" ? 1 : 0, opacity: mode === "default" ? 1 : 0 }}
+          animate={{ scale: mode === "default" || mode === "preview" ? 1 : 0, opacity: mode === "default" || mode === "preview" ? 1 : 0 }}
           transition={{ duration: 0.3 }}
-          className="-translate-x-1/2 -translate-y-1/2 h-[5px] w-[5px] rounded-full bg-white mix-blend-difference"
+          className="-translate-x-1/2 -translate-y-1/2 h-[7px] w-[7px] rounded-full bg-ink shadow-[0_0_0_1.5px_rgba(255,255,255,0.95)]"
         />
       </motion.div>
     </div>

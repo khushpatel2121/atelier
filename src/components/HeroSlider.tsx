@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import type { Slide } from "@/data/slides";
 
 const AUTOPLAY_MS = 5000;
@@ -93,7 +94,12 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
             {slide.location}
           </p>
           <h2 className="mt-2 text-2xl tracking-wide sm:text-3xl">{slide.title}</h2>
-          <p className="mt-4 text-sm font-light leading-6 text-white/85">{slide.description}</p>
+          <Link
+            href={slide.href}
+            className="pointer-events-auto mt-5 inline-block border-b border-white/60 pb-1 text-xs font-light uppercase tracking-[0.25em] text-white transition-colors hover:border-white"
+          >
+            View project
+          </Link>
         </div>
       </div>
 

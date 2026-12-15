@@ -9,9 +9,7 @@ import { AnimatePresence, motion, type Variants } from "motion/react";
 const links = [
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About Us" },
-  { href: "/media", label: "Media" },
-  { href: "/research", label: "Research" },
-  { href: "/testimonials", label: "Testimonials" },
+  { href: "/media-research", label: "Media & Research" },
   { href: "/contact", label: "Contact" },
 ];
 

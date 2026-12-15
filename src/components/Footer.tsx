@@ -1,3 +1,4 @@
+import { contact } from "@/data/contact";
 import Image from "next/image";
 import Link from "next/link";
 import StudioClock from "@/components/StudioClock";
@@ -6,19 +7,17 @@ import StudioClock from "@/components/StudioClock";
 const explore = [
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About Us" },
-  { href: "/media", label: "Media" },
-  { href: "/research", label: "Research" },
-  { href: "/testimonials", label: "Testimonials" },
+  { href: "/media-research", label: "Media & Research" },
   { href: "/contact", label: "Contact" },
 ];
-const connect = ["Instagram", "LinkedIn", "YouTube"];
+const connect = contact.socials.map((s) => s.label);
 
 const label = "mb-6 text-[11px] font-light uppercase tracking-[0.3em] text-sand/40";
 
 // Muted link that brightens on hover while a short rule grows in from the left.
 function QuietLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="group flex items-center text-sm font-light text-sand/60 transition-colors duration-500 hover:text-sand">
+    <Link href={href} className="group flex items-center py-1 text-sm font-light text-sand/60 transition-colors duration-500 hover:text-sand md:py-0">
       <span aria-hidden className="mr-0 h-px w-0 bg-sand/70 transition-all duration-500 group-hover:mr-3 group-hover:w-4" />
       {children}
     </Link>
@@ -52,7 +51,7 @@ export default function Footer() {
               className="group mt-10 inline-block text-sm font-light tracking-wide text-sand/80 transition-colors hover:text-sand"
             >
               <span className="border-b border-sand/30 pb-1 transition-colors duration-500 group-hover:border-sand">
-                hello@atelierx.com
+                {contact.email}
               </span>
             </Link>
           </div>
@@ -69,12 +68,12 @@ export default function Footer() {
           <div>
             <p className={label}>Studio</p>
             <p className="text-sm font-light leading-6 text-sand/60">
-              12 Example Street
+              {contact.address[0]}
               <br />
-              Mumbai, India
+              {contact.address[1]}
             </p>
             {/* Crosshair "pin", as on a site plan, with the studio's coordinates and local time. */}
-            <div className="mt-6 flex items-center gap-4 text-[11px] font-light uppercase tracking-[0.2em] text-sand/50">
+            <div className="mt-6 flex flex-col items-start gap-3 text-[10px] font-light uppercase tracking-[0.1em] text-sand/50 md:flex-row md:items-center md:gap-4 md:text-[11px] md:tracking-[0.2em]">
               <span className="relative flex h-6 w-6 shrink-0 items-center justify-center">
                 <span aria-hidden className="absolute h-px w-full bg-sand/50" />
                 <span aria-hidden className="absolute h-full w-px bg-sand/50" />

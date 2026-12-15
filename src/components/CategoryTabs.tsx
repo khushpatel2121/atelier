@@ -24,7 +24,7 @@ export default function CategoryTabs({
           type="button"
           onClick={() => onChange(c)}
           aria-pressed={value === c}
-          className="group relative pb-1.5 text-[0.65rem] font-light uppercase tracking-[0.25em] md:text-xs"
+          className="group relative py-2 text-[0.65rem] font-light uppercase tracking-[0.25em] md:text-xs"
         >
           <span className={`transition-opacity duration-500 ${value === c ? "opacity-100" : "opacity-50 group-hover:opacity-90"}`}>
             {c}

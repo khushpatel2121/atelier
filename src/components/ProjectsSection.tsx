@@ -1,6 +1,8 @@
 import Link from "next/link";
 import ProjectTile from "@/components/ProjectTile";
-import { projects } from "@/data/projects";
+import { projects as all } from "@/data/projects";
+
+const projects = all.filter((p) => p.featured);
 
 // Plain card grid that fills exactly one screen (h-svh): the photos share whatever height
 // is left after the heading, in 2 columns on phones and 3 on desktop.
@@ -10,17 +12,16 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative z-10 flex h-svh flex-col rounded-b-[2.5rem] bg-sand md:rounded-b-[3.5rem]"
+      className="relative z-10 flex h-svh flex-col bg-sand"
     >
-      {/* The footer tucks 2.5rem / 3.5rem under this section, so the bottom padding clears it. */}
-      <div className="wrap flex min-h-0 flex-1 flex-col pb-16 pt-8 md:pb-20 md:pt-10">
+      <div className="wrap flex min-h-0 flex-1 flex-col pb-6 pt-8 md:pb-10 md:pt-10">
         <div className="mb-5 flex items-end justify-between gap-6 md:mb-8">
           <h2 className="text-sm font-normal uppercase tracking-[0.2em] md:text-base md:tracking-[0.3em]">
             Selected Projects
           </h2>
           <Link
             href="/projects"
-            className="text-[0.65rem] font-light uppercase tracking-[0.25em] text-ink/60 transition-colors hover:text-ink md:text-xs"
+            className="py-2 text-[0.65rem] font-light uppercase tracking-[0.25em] text-ink/60 transition-colors hover:text-ink md:py-0 md:text-xs"
           >
             View all ↗
           </Link>

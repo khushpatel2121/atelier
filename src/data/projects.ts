@@ -1,19 +1,289 @@
-// Placeholder content: swap images (public/projects) and text for your real projects.
+// Real project content from the CONTENT folder. Images live in /public/work/<slug>/.
+// Fill in `location`, `year` and `about` for each project when you have them (all optional):
+// they only appear on the site when present. `featured` projects show on the home page.
+export type ProjectImage = { src: string; w: number; h: number };
+
 export type Project = {
   slug: string;
   title: string;
-  location: string;
-  year: string;
-  category: string;
-  image: string;
-  coords: string; // drawing-sheet style site coordinates
+  category: "Residential" | "Corporate" | "Retail";
+  cover: string; // card image
+  featured?: boolean;
+  location?: string;
+  year?: string;
+  about?: string;
+  images: ProjectImage[]; // the cover image is first
 };
 
 export const projects: Project[] = [
-  { slug: "residence-one", title: "Residence One", location: "Mumbai", year: "2025", category: "Residential", image: "/projects/cubic-house.jpg", coords: "19.0760° N, 72.8777° E" },
-  { slug: "garden-pavilion", title: "Garden Pavilion", location: "Pune", year: "2024", category: "Hospitality", image: "/projects/civic-pavilion.jpg", coords: "18.5204° N, 73.8567° E" },
-  { slug: "the-loft", title: "The Loft", location: "Bengaluru", year: "2024", category: "Interiors", image: "/projects/the-loft.jpg", coords: "12.9716° N, 77.5946° E" },
-  { slug: "stone-house", title: "Stone House", location: "Goa", year: "2023", category: "Residential", image: "/projects/black-timber-house.jpg", coords: "15.2993° N, 74.1240° E" },
-  { slug: "skyline-tower", title: "Skyline Tower", location: "Hyderabad", year: "2023", category: "Commercial", image: "/projects/block-nine.jpg", coords: "17.3850° N, 78.4867° E" },
-  { slug: "coastal-studio", title: "Coastal Studio", location: "Kochi", year: "2022", category: "Studio", image: "/projects/mirror-towers.jpg", coords: "9.9312° N, 76.2673° E" },
+  {
+    slug: "the-green-gable",
+    title: "The Green Gable",
+    category: "Residential",
+    cover: "/work/the-green-gable/09.jpg",
+    featured: true,
+    images: [
+      { src: "/work/the-green-gable/09.jpg", w: 2400, h: 1600 },
+      { src: "/work/the-green-gable/01.jpg", w: 2050, h: 2050 },
+      { src: "/work/the-green-gable/02.jpg", w: 1600, h: 2400 },
+      { src: "/work/the-green-gable/03.jpg", w: 1600, h: 2400 },
+      { src: "/work/the-green-gable/04.jpg", w: 1600, h: 2400 },
+      { src: "/work/the-green-gable/05.jpg", w: 1600, h: 2400 },
+      { src: "/work/the-green-gable/06.jpg", w: 1698, h: 2400 },
+      { src: "/work/the-green-gable/07.jpg", w: 1600, h: 2400 },
+      { src: "/work/the-green-gable/08.jpg", w: 2400, h: 1600 },
+      { src: "/work/the-green-gable/10.jpg", w: 1735, h: 2400 },
+      { src: "/work/the-green-gable/11.jpg", w: 1600, h: 2400 },
+      { src: "/work/the-green-gable/12.jpg", w: 1600, h: 2400 },
+      { src: "/work/the-green-gable/13.jpg", w: 1600, h: 2400 },
+    ],
+  },
+  {
+    slug: "navyanjali-farm",
+    title: "Navyanjali Farm",
+    category: "Residential",
+    cover: "/work/navyanjali-farm/12.jpg",
+    featured: true,
+    images: [
+      { src: "/work/navyanjali-farm/12.jpg", w: 2400, h: 1600 },
+      { src: "/work/navyanjali-farm/01.jpg", w: 1832, h: 2400 },
+      { src: "/work/navyanjali-farm/02.jpg", w: 2400, h: 1600 },
+      { src: "/work/navyanjali-farm/03.jpg", w: 2400, h: 1832 },
+      { src: "/work/navyanjali-farm/04.jpg", w: 2400, h: 1708 },
+      { src: "/work/navyanjali-farm/05.jpg", w: 1600, h: 2400 },
+      { src: "/work/navyanjali-farm/06.jpg", w: 2400, h: 1600 },
+      { src: "/work/navyanjali-farm/07.jpg", w: 1600, h: 2400 },
+      { src: "/work/navyanjali-farm/08.jpg", w: 2400, h: 1600 },
+      { src: "/work/navyanjali-farm/09.jpg", w: 1600, h: 2400 },
+      { src: "/work/navyanjali-farm/10.jpg", w: 1600, h: 2400 },
+      { src: "/work/navyanjali-farm/11.jpg", w: 1600, h: 2400 },
+      { src: "/work/navyanjali-farm/13.jpg", w: 2400, h: 2104 },
+    ],
+  },
+  {
+    slug: "the-ochre",
+    title: "The Ochre",
+    category: "Residential",
+    cover: "/work/the-ochre/01.jpg",
+    featured: true,
+    images: [
+      { src: "/work/the-ochre/01.jpg", w: 1871, h: 2400 },
+      { src: "/work/the-ochre/02.jpg", w: 2400, h: 1600 },
+      { src: "/work/the-ochre/03.jpg", w: 1900, h: 2400 },
+      { src: "/work/the-ochre/04.jpg", w: 1600, h: 2400 },
+      { src: "/work/the-ochre/05.jpg", w: 1600, h: 2400 },
+      { src: "/work/the-ochre/06.jpg", w: 1599, h: 2400 },
+      { src: "/work/the-ochre/07.jpg", w: 2400, h: 1787 },
+      { src: "/work/the-ochre/08.jpg", w: 1600, h: 2400 },
+    ],
+  },
+  {
+    slug: "axa-office",
+    title: "AXA Office",
+    category: "Corporate",
+    cover: "/work/axa-office/02.jpg",
+    featured: true,
+    images: [
+      { src: "/work/axa-office/02.jpg", w: 2400, h: 2137 },
+      { src: "/work/axa-office/01.jpg", w: 1786, h: 2400 },
+      { src: "/work/axa-office/03.jpg", w: 1600, h: 2400 },
+      { src: "/work/axa-office/04.jpg", w: 1600, h: 2400 },
+      { src: "/work/axa-office/05.jpg", w: 2152, h: 2400 },
+      { src: "/work/axa-office/06.jpg", w: 1689, h: 2400 },
+      { src: "/work/axa-office/07.jpg", w: 1915, h: 2400 },
+      { src: "/work/axa-office/08.jpg", w: 2400, h: 1570 },
+      { src: "/work/axa-office/09.jpg", w: 1600, h: 2400 },
+      { src: "/work/axa-office/10.jpg", w: 1762, h: 2400 },
+    ],
+  },
+  {
+    slug: "jmc-story",
+    title: "JMC Story",
+    category: "Retail",
+    cover: "/work/jmc-story/01.jpg",
+    featured: true,
+    images: [
+      { src: "/work/jmc-story/01.jpg", w: 2400, h: 1522 },
+      { src: "/work/jmc-story/02.jpg", w: 2400, h: 1522 },
+      { src: "/work/jmc-story/03.jpg", w: 2400, h: 1522 },
+      { src: "/work/jmc-story/04.jpg", w: 2400, h: 1522 },
+      { src: "/work/jmc-story/05.jpg", w: 2400, h: 1522 },
+      { src: "/work/jmc-story/06.jpg", w: 2400, h: 1522 },
+      { src: "/work/jmc-story/07.jpg", w: 2400, h: 1522 },
+      { src: "/work/jmc-story/08.jpg", w: 2400, h: 1522 },
+      { src: "/work/jmc-story/09.jpg", w: 2400, h: 1522 },
+    ],
+  },
+  {
+    slug: "house-no-99",
+    title: "House No 99",
+    category: "Residential",
+    cover: "/work/house-no-99/07.jpg",
+    featured: true,
+    images: [
+      { src: "/work/house-no-99/07.jpg", w: 1875, h: 1381 },
+      { src: "/work/house-no-99/01.jpg", w: 1250, h: 1875 },
+      { src: "/work/house-no-99/02.jpg", w: 1378, h: 1875 },
+      { src: "/work/house-no-99/03.jpg", w: 1220, h: 1875 },
+      { src: "/work/house-no-99/04.jpg", w: 1294, h: 1875 },
+      { src: "/work/house-no-99/05.jpg", w: 1297, h: 1875 },
+      { src: "/work/house-no-99/06.jpg", w: 1107, h: 1875 },
+      { src: "/work/house-no-99/08.jpg", w: 1250, h: 1875 },
+    ],
+  },
+  {
+    slug: "filmart",
+    title: "Filmart",
+    category: "Corporate",
+    cover: "/work/filmart/07.jpg",
+    images: [
+      { src: "/work/filmart/07.jpg", w: 2400, h: 1600 },
+      { src: "/work/filmart/01.jpg", w: 1600, h: 2400 },
+      { src: "/work/filmart/02.jpg", w: 1896, h: 2400 },
+      { src: "/work/filmart/03.jpg", w: 1691, h: 2400 },
+      { src: "/work/filmart/04.jpg", w: 1600, h: 2400 },
+      { src: "/work/filmart/05.jpg", w: 1592, h: 2400 },
+      { src: "/work/filmart/06.jpg", w: 1605, h: 2400 },
+    ],
+  },
+  {
+    slug: "ggag",
+    title: "GGAG",
+    category: "Corporate",
+    cover: "/work/ggag/04.jpg",
+    images: [
+      { src: "/work/ggag/04.jpg", w: 2400, h: 1251 },
+      { src: "/work/ggag/01.jpg", w: 1679, h: 2400 },
+      { src: "/work/ggag/02.jpg", w: 1600, h: 2400 },
+      { src: "/work/ggag/03.jpg", w: 1600, h: 2400 },
+      { src: "/work/ggag/05.jpg", w: 1600, h: 2400 },
+      { src: "/work/ggag/06.jpg", w: 1600, h: 2400 },
+    ],
+  },
+  {
+    slug: "exhibit-a",
+    title: "Exhibit A",
+    category: "Retail",
+    cover: "/work/exhibit-a/01.jpg",
+    images: [
+      { src: "/work/exhibit-a/01.jpg", w: 2400, h: 1350 },
+      { src: "/work/exhibit-a/02.jpg", w: 2400, h: 1350 },
+      { src: "/work/exhibit-a/03.jpg", w: 2400, h: 1350 },
+      { src: "/work/exhibit-a/04.jpg", w: 2400, h: 1350 },
+    ],
+  },
+  {
+    slug: "seth-residence",
+    title: "Seth Residence",
+    category: "Residential",
+    cover: "/work/seth-residence/01.jpg",
+    images: [
+      { src: "/work/seth-residence/01.jpg", w: 2400, h: 1350 },
+      { src: "/work/seth-residence/02.jpg", w: 2400, h: 1350 },
+      { src: "/work/seth-residence/03.jpg", w: 2400, h: 1350 },
+      { src: "/work/seth-residence/04.jpg", w: 2400, h: 1350 },
+      { src: "/work/seth-residence/05.jpg", w: 2400, h: 1350 },
+    ],
+  },
+  {
+    slug: "sjr",
+    title: "SJR",
+    category: "Residential",
+    cover: "/work/sjr/01.jpg",
+    images: [
+      { src: "/work/sjr/01.jpg", w: 1672, h: 941 },
+      { src: "/work/sjr/02.jpg", w: 2400, h: 1350 },
+      { src: "/work/sjr/03.jpg", w: 1672, h: 941 },
+    ],
+  },
+  {
+    slug: "ycr",
+    title: "YCR",
+    category: "Residential",
+    cover: "/work/ycr/01.jpg",
+    images: [
+      { src: "/work/ycr/01.jpg", w: 2400, h: 1350 },
+    ],
+  },
+  {
+    slug: "ssr",
+    title: "SSR",
+    category: "Residential",
+    cover: "/work/ssr/01.jpg",
+    images: [
+      { src: "/work/ssr/01.jpg", w: 2400, h: 1200 },
+    ],
+  },
+  {
+    slug: "gajra-residence",
+    title: "Gajra Residence",
+    category: "Residential",
+    cover: "/work/gajra-residence/03.jpg",
+    images: [
+      { src: "/work/gajra-residence/03.jpg", w: 1600, h: 2400 },
+      { src: "/work/gajra-residence/01.jpg", w: 1600, h: 2400 },
+      { src: "/work/gajra-residence/02.jpg", w: 1600, h: 2400 },
+      { src: "/work/gajra-residence/04.jpg", w: 1600, h: 2400 },
+      { src: "/work/gajra-residence/05.jpg", w: 1600, h: 2400 },
+      { src: "/work/gajra-residence/06.jpg", w: 1600, h: 2400 },
+      { src: "/work/gajra-residence/07.jpg", w: 1600, h: 2400 },
+      { src: "/work/gajra-residence/08.jpg", w: 1600, h: 2400 },
+      { src: "/work/gajra-residence/09.jpg", w: 1600, h: 2400 },
+      { src: "/work/gajra-residence/10.jpg", w: 1600, h: 2400 },
+    ],
+  },
+  {
+    slug: "d-residence",
+    title: "D Residence",
+    category: "Residential",
+    cover: "/work/d-residence/01.jpg",
+    images: [
+      { src: "/work/d-residence/01.jpg", w: 2400, h: 1600 },
+      { src: "/work/d-residence/02.jpg", w: 1600, h: 2400 },
+      { src: "/work/d-residence/03.jpg", w: 1600, h: 2400 },
+      { src: "/work/d-residence/04.jpg", w: 2400, h: 1825 },
+      { src: "/work/d-residence/05.jpg", w: 1618, h: 2400 },
+      { src: "/work/d-residence/06.jpg", w: 1600, h: 2400 },
+      { src: "/work/d-residence/07.jpg", w: 1794, h: 2400 },
+      { src: "/work/d-residence/08.jpg", w: 2400, h: 1600 },
+      { src: "/work/d-residence/09.jpg", w: 2078, h: 2400 },
+      { src: "/work/d-residence/10.jpg", w: 1600, h: 2400 },
+      { src: "/work/d-residence/11.jpg", w: 2400, h: 1600 },
+      { src: "/work/d-residence/12.jpg", w: 1600, h: 2400 },
+      { src: "/work/d-residence/13.jpg", w: 1600, h: 2400 },
+      { src: "/work/d-residence/14.jpg", w: 1600, h: 2400 },
+    ],
+  },
+  {
+    slug: "c19",
+    title: "C19",
+    category: "Residential",
+    cover: "/work/c19/07.jpg",
+    images: [
+      { src: "/work/c19/07.jpg", w: 2400, h: 1350 },
+      { src: "/work/c19/01.jpg", w: 1920, h: 1080 },
+      { src: "/work/c19/02.jpg", w: 1920, h: 1080 },
+      { src: "/work/c19/03.jpg", w: 1920, h: 1080 },
+      { src: "/work/c19/04.jpg", w: 1920, h: 1080 },
+      { src: "/work/c19/05.jpg", w: 1920, h: 1080 },
+      { src: "/work/c19/06.jpg", w: 1920, h: 1080 },
+    ],
+  },
+  {
+    slug: "the-terrace-garden-penthouse",
+    title: "The Terrace Garden Penthouse",
+    category: "Residential",
+    cover: "/work/the-terrace-garden-penthouse/03.jpg",
+    images: [
+      { src: "/work/the-terrace-garden-penthouse/03.jpg", w: 2400, h: 1600 },
+      { src: "/work/the-terrace-garden-penthouse/01.jpg", w: 1600, h: 2400 },
+      { src: "/work/the-terrace-garden-penthouse/02.jpg", w: 1600, h: 2400 },
+      { src: "/work/the-terrace-garden-penthouse/04.jpg", w: 1600, h: 2400 },
+      { src: "/work/the-terrace-garden-penthouse/05.jpg", w: 1600, h: 2400 },
+      { src: "/work/the-terrace-garden-penthouse/06.jpg", w: 1600, h: 2400 },
+      { src: "/work/the-terrace-garden-penthouse/07.jpg", w: 1600, h: 2400 },
+    ],
+  },
 ];
+
+export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

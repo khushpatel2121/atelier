@@ -1,46 +1,17 @@
-// Slide content lives in one place so the slider component stays generic.
-// Swap the `image` paths for real photos (put them in /public/slides) later.
+// Hero slides use each project's chosen cover photo, so changing a project's cover in
+// data/projects.ts also changes its slide. Each slide links to its project page.
+import { getProject } from "@/data/projects";
+
 export type Slide = {
   image: string;
-  location: string;
+  location: string; // shown above the title (the project type)
   title: string;
-  description: string;
+  href: string;
 };
 
-export const slides: Slide[] = [
-  {
-    image: "/slides/slide-1.jpg",
-    location: "Mumbai",
-    title: "Residence One",
-    description:
-      "A quiet home shaped around natural light, warm timber and a calm, considered palette of materials.",
-  },
-  {
-    image: "/slides/slide-2.jpg",
-    location: "Pune",
-    title: "Garden Pavilion",
-    description:
-      "A light-filled pavilion that dissolves the boundary between interior living and the landscape beyond.",
-  },
-  {
-    image: "/slides/slide-3.jpg",
-    location: "Bengaluru",
-    title: "The Loft",
-    description:
-      "Rising above the city, an apartment reimagined as a sanctuary: not spectacle, but stillness.",
-  },
-  {
-    image: "/slides/slide-4.jpg",
-    location: "Goa",
-    title: "Stone House",
-    description:
-      "Heavy, honest materials and deep shadows give this retreat a sense of permanence and calm.",
-  },
-  {
-    image: "/slides/slide-5.jpg",
-    location: "Kochi",
-    title: "Coastal Studio",
-    description:
-      "A small studio by the sea, designed to frame the horizon and soften with the passing seasons.",
-  },
-];
+const slide = (slug: string): Slide => {
+  const p = getProject(slug)!;
+  return { image: p.cover, location: p.category, title: p.title, href: `/projects/${p.slug}` };
+};
+
+export const slides: Slide[] = ["the-green-gable", "navyanjali-farm", "ycr", "jmc-story", "seth-residence"].map(slide);
