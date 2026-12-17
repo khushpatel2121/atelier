@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import Block from "@/components/ui/Block";
-import { projects } from "@/data/projects";
+import { getProjects } from "@/sanity/content";
 
 export const metadata: Metadata = {
   title: "About Us · Atelier X Architects",
@@ -32,16 +32,17 @@ const process = [
   { step: "Build", text: "We stay on site until the work matches the drawings." },
 ];
 
-// Real numbers, counted from the portfolio data.
-const count = (c: string) => projects.filter((p) => p.category === c).length;
-const stats = [
-  { value: projects.length, label: "Projects shown" },
-  { value: count("Residential"), label: "Residential" },
-  { value: count("Corporate"), label: "Corporate" },
-  { value: count("Retail"), label: "Retail" },
-];
+export default async function AboutPage() {
+  // Real numbers, counted from the projects in Sanity.
+  const projects = await getProjects();
+  const count = (c: string) => projects.filter((p) => p.category === c).length;
+  const stats = [
+    { value: projects.length, label: "Projects shown" },
+    { value: count("Residential"), label: "Residential" },
+    { value: count("Corporate"), label: "Corporate" },
+    { value: count("Retail"), label: "Retail" },
+  ];
 
-export default function AboutPage() {
   return (
     <main className="relative z-10 rounded-b-[2.5rem] bg-sand pb-24 md:rounded-b-[3.5rem] md:pb-36">
       <PageHeader

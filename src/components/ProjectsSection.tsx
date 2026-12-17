@@ -1,13 +1,14 @@
 import ArrowUpRight from "@/components/ui/ArrowUpRight";
 import Link from "next/link";
 import ProjectTile from "@/components/ProjectTile";
-import { projects as all } from "@/data/projects";
-
-const projects = all.filter((p) => p.featured);
+import { getFeaturedProjects } from "@/sanity/content";
 
 // Plain card grid that fills exactly one screen (h-svh): the photos share whatever height
 // is left after the heading, in 2 columns on phones and 3 on desktop.
-export default function ProjectsSection() {
+// Which projects appear, and in what order, is set on the Home page document in Sanity.
+export default async function ProjectsSection() {
+  const projects = await getFeaturedProjects();
+  if (projects.length === 0) return null;
   const rows = { "--rm": Math.ceil(projects.length / 2), "--rd": Math.ceil(projects.length / 3) } as React.CSSProperties;
 
   return (

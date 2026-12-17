@@ -3,8 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import Block from "@/components/ui/Block";
-import { getProject } from "@/data/projects";
-import { papers, press } from "@/data/publications";
+import { getPapers, getPress } from "@/sanity/content";
 
 export const metadata: Metadata = {
   title: "Media & Research · Atelier X Architects",
@@ -13,7 +12,8 @@ export const metadata: Metadata = {
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-export default function MediaResearchPage() {
+export default async function MediaResearchPage() {
+  const [press, papers] = await Promise.all([getPress(), getPapers()]);
   return (
     <main className="relative z-10 rounded-b-[2.5rem] bg-sand pb-24 md:rounded-b-[3.5rem] md:pb-36">
       <PageHeader
@@ -32,7 +32,7 @@ export default function MediaResearchPage() {
                 {...ext}
                 data-preview-title={p.title}
                 data-preview-source={p.publication}
-                data-preview-image={p.project ? getProject(p.project)?.cover : undefined}
+                data-preview-image={p.previewImage}
                 className="group grid gap-1 py-5 transition-colors sm:grid-cols-[13rem_1fr_auto] sm:items-baseline sm:gap-8"
               >
                 <span className="text-xs font-light uppercase tracking-[0.2em] text-ink/55">{p.publication}</span>

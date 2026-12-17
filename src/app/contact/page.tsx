@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ContactForms from "@/components/ContactForms";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/ui/Reveal";
-import { contact } from "@/data/contact";
+import { getContact } from "@/sanity/content";
 
 export const metadata: Metadata = {
   title: "Contact · Atelier X Architects",
@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 const item = "text-[11px] font-light uppercase tracking-[0.3em] text-ink/50";
 const link = "text-lg font-light transition-opacity hover:opacity-60 md:text-xl";
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const contact = await getContact();
   return (
     <main className="relative z-10 rounded-b-[2.5rem] bg-sand pb-24 md:rounded-b-[3.5rem] md:pb-36">
       <PageHeader
@@ -35,11 +36,11 @@ export default function ContactPage() {
           <div>
             <p className={item}>Studio</p>
             <address className="mt-2 text-lg font-light not-italic leading-snug md:text-xl">
-              {contact.address[0]}
-              <br />
-              {contact.address[1]}
+              {contact.address.map((line, i) => (
+                <span key={i} className="block">{line}</span>
+              ))}
             </address>
-            <p className="mt-2 text-sm font-light text-ink/60">{contact.hours}</p>
+            {contact.hours && <p className="mt-2 text-sm font-light text-ink/60">{contact.hours}</p>}
           </div>
           <div>
             <p className={item}>Follow</p>
@@ -54,7 +55,7 @@ export default function ContactPage() {
         </Reveal>
 
         <Reveal delay={0.1} className="order-1 md:order-none md:col-span-8">
-          <ContactForms />
+          <ContactForms email={contact.email} workEmail={contact.workEmail} />
         </Reveal>
       </section>
     </main>

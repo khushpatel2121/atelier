@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -32,12 +32,25 @@ const linkVariants: Variants = {
   open: { x: 0, opacity: 1, transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } },
 };
 
+// The home page sits on a photo (white text); every other page sits on sand (dark text).
+// Reading the URL must happen inside <Suspense> (Next 16 Cache Components rule). The fallback is
+// the dark version, which is what every page except the home page uses; for pages built ahead of
+// time the real path is known, so the fallback is never seen there.
 export default function Navbar() {
+  return (
+    <Suspense fallback={<NavbarView dark />}>
+      <NavbarForPath />
+    </Suspense>
+  );
+}
+
+function NavbarForPath() {
+  return <NavbarView dark={usePathname() !== "/"} />;
+}
+
+function NavbarView({ dark }: { dark: boolean }) {
   // useState remembers whether the menu is open. Changing it re-renders the component.
   const [open, setOpen] = useState(false);
-
-  // The home page sits on a photo (white text); every other page sits on sand (dark text).
-  const dark = usePathname() !== "/";
 
   // Escape closes the menu (keyboard users, and some Android back gestures).
   useEffect(() => {

@@ -1,4 +1,4 @@
-import { contact } from "@/data/contact";
+import { getContact } from "@/sanity/content";
 import Image from "next/image";
 import Link from "next/link";
 import StudioClock from "@/components/StudioClock";
@@ -10,7 +10,6 @@ const explore = [
   { href: "/media-research", label: "Media & Research" },
   { href: "/contact", label: "Contact" },
 ];
-const connect = contact.socials.map((s) => s.label);
 
 const label = "mb-6 text-[11px] font-light uppercase tracking-[0.3em] text-sand/40";
 
@@ -24,7 +23,8 @@ function QuietLink({ href, children }: { href: string; children: React.ReactNode
   );
 }
 
-export default function Footer() {
+export default async function Footer() {
+  const contact = await getContact();
   // -mt overlaps the rounded bottom of the Projects section; pt gives that overlap room back.
   return (
     <footer className="relative z-0 -mt-10 overflow-hidden bg-ink pt-10 text-sand md:-mt-14 md:pt-14">
@@ -68,9 +68,9 @@ export default function Footer() {
           <div>
             <p className={label}>Studio</p>
             <p className="text-sm font-light leading-6 text-sand/60">
-              {contact.address[0]}
-              <br />
-              {contact.address[1]}
+              {contact.address.map((line, i) => (
+                <span key={i} className="block">{line}</span>
+              ))}
             </p>
             {/* Crosshair "pin", as on a site plan, with the studio's coordinates and local time. */}
             <div className="mt-6 flex flex-col items-start gap-3 text-[10px] font-light uppercase tracking-[0.1em] text-sand/50 md:flex-row md:items-center md:gap-4 md:text-[11px] md:tracking-[0.2em]">
@@ -86,8 +86,8 @@ export default function Footer() {
               </span>
             </div>
             <div className="mt-8 space-y-3">
-              {connect.map((s) => (
-                <QuietLink key={s} href="#">{s}</QuietLink>
+              {contact.socials.map((s) => (
+                <QuietLink key={s.label} href={s.href}>{s.label}</QuietLink>
               ))}
             </div>
           </div>
