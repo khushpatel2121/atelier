@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Testimonial } from "@/data/testimonials";
+import type { Testimonial } from "@/sanity/types";
 
 // One quote in a plain white card: the quote first, then who said it and which project.
 export default function TestimonialCard({ t }: { t: Testimonial }) {

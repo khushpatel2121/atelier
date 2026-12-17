@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Reveal from "@/components/ui/Reveal";
 import TestimonialCard from "@/components/TestimonialCard";
-import { testimonials } from "@/data/testimonials";
+import type { Testimonial } from "@/sanity/types";
 
 // A slider of quote cards: swipe on a phone, or use the arrows. Three cards show at once on a
 // desktop, about one and a bit on a phone (the next card peeks in so it is obvious you can swipe).
-export default function TestimonialsSection() {
+export default function TestimonialsSection({ testimonials }: { testimonials: Testimonial[] }) {
   const track = useRef<HTMLUListElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
 
@@ -56,7 +56,7 @@ export default function TestimonialsSection() {
             style={{ scrollPaddingInline: "1.5rem" }}
           >
             {testimonials.map((t) => (
-              <li key={t.project} className="w-[82%] shrink-0 snap-start list-none sm:w-[46%] lg:w-[calc((100%-2rem)/3)]">
+              <li key={t.key} className="w-[82%] shrink-0 snap-start list-none sm:w-[46%] lg:w-[calc((100%-2rem)/3)]">
                 <TestimonialCard t={t} />
               </li>
             ))}

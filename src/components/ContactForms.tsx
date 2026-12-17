@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { AnimatePresence, m } from "motion/react";
-import { contact } from "@/data/contact";
 import { EASE_OUT } from "@/lib/motion";
 
 type Audience = "client" | "work";
@@ -41,7 +40,7 @@ function send(to: string, subject: string, body: string) {
   window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-function ClientForm() {
+function ClientForm({ to }: { to: string }) {
   const types = ["Residential", "Corporate", "Retail", "Something else"];
   const [type, setType] = useState(types[0]);
   return (
@@ -50,7 +49,7 @@ function ClientForm() {
         e.preventDefault();
         const f = new FormData(e.currentTarget);
         send(
-          contact.email,
+          to,
           `New project enquiry: ${type}`,
           `${f.get("message")}\n\nName: ${f.get("name")}\nEmail: ${f.get("email")}\nPhone: ${f.get("phone") || "-"}\nSite location: ${f.get("location") || "-"}\nProject type: ${type}`,
         );
@@ -87,7 +86,7 @@ function ClientForm() {
   );
 }
 
-function WorkForm() {
+function WorkForm({ to }: { to: string }) {
   const kinds = ["A job", "Internship", "Collaboration", "Something else"];
   const [kind, setKind] = useState(kinds[0]);
   return (
@@ -96,7 +95,7 @@ function WorkForm() {
         e.preventDefault();
         const f = new FormData(e.currentTarget);
         send(
-          contact.workEmail,
+          to,
           `Work enquiry: ${kind}`,
           `${f.get("message")}\n\nName: ${f.get("name")}\nEmail: ${f.get("email")}\nInterested in: ${kind}\nPortfolio / LinkedIn: ${f.get("link") || "-"}`,
         );
@@ -135,7 +134,8 @@ const tabs: { id: Audience; label: string }[] = [
 ];
 
 // A toggle that swaps between two separate forms: one for clients, one for people who want to work with the studio.
-export default function ContactForms() {
+// `email` and `workEmail` come from Contact details in Sanity.
+export default function ContactForms({ email, workEmail }: { email: string; workEmail: string }) {
   const [tab, setTab] = useState<Audience>("client");
 
   return (
@@ -169,7 +169,7 @@ export default function ContactForms() {
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.35, ease: EASE_OUT }}
         >
-          {tab === "client" ? <ClientForm /> : <WorkForm />}
+          {tab === "client" ? <ClientForm to={email} /> : <WorkForm to={workEmail} />}
         </m.div>
       </AnimatePresence>
     </div>

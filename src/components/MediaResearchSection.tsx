@@ -1,10 +1,10 @@
 import Link from "next/link";
 import Reveal from "@/components/ui/Reveal";
-import { getProject } from "@/data/projects";
-import { papers, press } from "@/data/publications";
+import { getPapers, getPress } from "@/sanity/content";
 
 // A short teaser for the Media & Research page: a few headlines, then a link to the rest.
-export default function MediaResearchSection() {
+export default async function MediaResearchSection() {
+  const [press, papers] = await Promise.all([getPress(), getPapers()]);
   const publications = [...new Set(press.map((p) => p.publication))];
   return (
     <section id="media-research" className="relative z-10 bg-sand py-12 md:py-24">
@@ -24,7 +24,7 @@ export default function MediaResearchSection() {
           <ul className="border-t border-line">
             {press.slice(0, 4).map((p) => (
               <li key={p.href} className="border-b border-line">
-                <a href={p.href} target="_blank" rel="noopener noreferrer" data-preview-title={p.title} data-preview-source={p.publication} data-preview-image={p.project ? getProject(p.project)?.cover : undefined} className="group grid gap-1 py-4 sm:grid-cols-[12rem_1fr] sm:items-baseline sm:gap-8">
+                <a href={p.href} target="_blank" rel="noopener noreferrer" data-preview-title={p.title} data-preview-source={p.publication} data-preview-image={p.previewImage} className="group grid gap-1 py-4 sm:grid-cols-[12rem_1fr] sm:items-baseline sm:gap-8">
                   <span className="text-xs font-light uppercase tracking-[0.2em] text-ink/55">{p.publication}</span>
                   <span className="text-sm font-light leading-snug transition-transform duration-500 group-hover:translate-x-1 md:text-base">{p.title}</span>
                 </a>

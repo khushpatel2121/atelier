@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import type { Slide } from "@/data/slides";
+import type { Slide } from "@/sanity/types";
 
 const AUTOPLAY_MS = 5000;
 
@@ -54,13 +54,14 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
         style={{ transform: `translateX(-${index * 100}%)` }}
       >
         {slides.map((s, i) => (
-          <div key={s.image} className="relative h-full w-full shrink-0">
+          <div key={s.href} className="relative h-full w-full shrink-0">
             <Image
-              src={s.image}
-              alt={s.title}
+              src={s.image.src}
+              alt={s.image.alt ?? s.title}
               fill
               sizes="100vw"
               priority={i === 0}
+              style={{ objectPosition: s.image.position }}
               className="object-cover"
             />
           </div>
@@ -107,7 +108,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
       <div className="wrap absolute inset-x-0 bottom-20 flex justify-start gap-3 md:bottom-24 md:justify-end">
         {slides.map((s, i) => (
           <button
-            key={s.image}
+            key={s.href}
             type="button"
             aria-label={`Go to slide ${i + 1}`}
             aria-current={i === index}

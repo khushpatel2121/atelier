@@ -3,12 +3,11 @@
 import { useState } from "react";
 import CategoryTabs from "@/components/CategoryTabs";
 import ProjectTile from "@/components/ProjectTile";
-import { projects } from "@/data/projects";
-
-const categories = ["All", ...Array.from(new Set(projects.map((p) => p.category)))];
+import type { Project } from "@/sanity/types";
 
 // The Projects page: a heading, type filters and a grid of photo cards.
-export default function ProjectsExplorer() {
+export default function ProjectsExplorer({ projects }: { projects: Project[] }) {
+  const categories = ["All", ...Array.from(new Set(projects.map((p) => p.category)))];
   const [category, setCategory] = useState("All");
   const list = category === "All" ? projects : projects.filter((p) => p.category === category);
 

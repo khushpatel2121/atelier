@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import type { ProjectImage } from "@/data/projects";
+import Lightbox from "@/components/Lightbox";
+import { sanityLoader } from "@/sanity/image-loader";
+import type { ProjectImage } from "@/sanity/types";
 
 // ---- Layout ---------------------------------------------------------------------------------
 // A "justified" grid: images keep their true proportions (nothing is cropped), and each row is
@@ -41,26 +43,6 @@ export default function ProjectGallery({ images, title }: { images: ProjectImage
   const rows = buildRows(images);
   const [open, setOpen] = useState<number | null>(null);
 
-  const count = images.length;
-  const step = (d: 1 | -1) => setOpen((o) => (o === null ? o : (o + d + count) % count));
-
-  // Lightbox: Escape closes, arrows move, and the page behind stays still.
-  useEffect(() => {
-    if (open === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(null);
-      if (e.key === "ArrowRight") setOpen((o) => (o === null ? o : (o + 1) % count));
-      if (e.key === "ArrowLeft") setOpen((o) => (o === null ? o : (o - 1 + count) % count));
-    };
-    window.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
-    };
-  }, [open, count]);
-
   return (
     <>
       {/* One set of images that re-flows by screen size (no duplicate copies to download).
@@ -92,10 +74,12 @@ export default function ProjectGallery({ images, title }: { images: ProjectImage
                     }`}
                   >
                     <Image
+                      loader={sanityLoader}
                       src={img.src}
-                      alt={`${title}, image ${index + 1}`}
+                      alt={img.alt ?? `${title}, image ${index + 1}`}
                       fill
                       priority={index === 0}
+                      style={{ objectPosition: img.position }}
                       sizes={`(min-width: 768px) ${pct}vw, ${wide ? "100vw" : "50vw"}`}
                       className="object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                     />
@@ -108,35 +92,7 @@ export default function ProjectGallery({ images, title }: { images: ProjectImage
         })}
       </div>
 
-      {open !== null && (
-        <div role="dialog" aria-modal="true" aria-label={`${title} images`} className="fixed inset-0 z-[100] bg-black" onClick={() => setOpen(null)}>
-          <div className="absolute inset-0 p-4 md:p-14">
-            <div className="relative h-full w-full">
-              <Image
-                key={images[open].src}
-                src={images[open].src}
-                alt={`${title}, image ${open + 1}`}
-                fill
-                sizes="100vw"
-                className="object-contain"
-              />
-            </div>
-          </div>
-          <button type="button" aria-label="Close" onClick={() => setOpen(null)} className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center text-3xl font-light text-white/80 transition-colors hover:text-white md:right-6 md:top-5">
-            ×
-          </button>
-          {images.length > 1 && (
-            <>
-              <button type="button" aria-label="Previous image" onClick={(e) => { e.stopPropagation(); step(-1); }} className="absolute left-1 top-1/2 flex h-14 w-14 -translate-y-1/2 items-center justify-center text-3xl font-light text-white/70 transition-colors hover:text-white md:left-4">
-                ‹
-              </button>
-              <button type="button" aria-label="Next image" onClick={(e) => { e.stopPropagation(); step(1); }} className="absolute right-1 top-1/2 flex h-14 w-14 -translate-y-1/2 items-center justify-center text-3xl font-light text-white/70 transition-colors hover:text-white md:right-4">
-                ›
-              </button>
-            </>
-          )}
-        </div>
-      )}
+      <Lightbox images={images} title={title} index={open} onChange={setOpen} onClose={() => setOpen(null)} />
     </>
   );
 }
