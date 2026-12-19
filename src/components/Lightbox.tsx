@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AnimatePresence, m } from "motion/react";
 import { EASE_OUT } from "@/lib/motion";
@@ -24,8 +25,16 @@ const THUMB_SIZES = "96px";
 //   the keyboard (← → Esc), swipe on a phone, or pick a thumbnail.
 // - Fast: the photos either side are loaded in advance, and each photo first shows a blurred copy
 //   of its (already loaded) thumbnail, then the sharp version fades in.
+// Rendered into <body> through a portal: the project page's <main> is its own stacking layer
+// (relative z-10), which would otherwise trap the viewer underneath the navbar (z-30).
 export default function Lightbox(props: Props) {
-  return <AnimatePresence>{props.index !== null && <Viewer key="lightbox" {...props} index={props.index} />}</AnimatePresence>;
+  // false during the server render, true in the browser (where document.body exists).
+  const mounted = useSyncExternalStore(noop, () => true, () => false);
+  if (!mounted) return null;
+  return createPortal(
+    <AnimatePresence>{props.index !== null && <Viewer key="lightbox" {...props} index={props.index} />}</AnimatePresence>,
+    document.body,
+  );
 }
 
 function Viewer({ images, title, index, onChange, onClose }: Props & { index: number }) {
@@ -204,6 +213,10 @@ function Viewer({ images, title, index, onChange, onClose }: Props & { index: nu
       </div>
     </m.div>
   );
+}
+
+function noop() {
+  return () => {};
 }
 
 function Chevron({ direction }: { direction: "left" | "right" }) {

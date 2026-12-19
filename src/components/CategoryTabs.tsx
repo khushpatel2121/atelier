@@ -16,7 +16,7 @@ export default function CategoryTabs({
     <div
       role="group"
       aria-label="Filter by type"
-      className={`flex gap-x-7 overflow-x-auto whitespace-nowrap md:gap-x-9 [scrollbar-width:none] ${className}`}
+      className={`flex flex-wrap gap-x-6 gap-y-1 whitespace-nowrap md:flex-nowrap md:gap-x-9 ${className}`}
     >
       {categories.map((c) => (
         <button

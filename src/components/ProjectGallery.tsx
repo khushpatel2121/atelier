@@ -38,10 +38,17 @@ function buildRows(images: ProjectImage[]): { items: { img: ProjectImage; index:
   return rows;
 }
 
+// Photos at least this much wider than tall span the full width on phones.
+const WIDE = 1.15;
+
 // ---- Component -------------------------------------------------------------------------------
 export default function ProjectGallery({ images, title }: { images: ProjectImage[]; title: string }) {
   const rows = buildRows(images);
   const [open, setOpen] = useState<number | null>(null);
+  // Phones pair upright photos side by side. With an odd number of them the last one would sit alone
+  // in half a row, so it takes the full width at its true shape instead.
+  const uprights = images.filter((img) => img.w / img.h < WIDE).map((img) => img.src);
+  const loneUpright = uprights.length % 2 === 1 ? uprights[uprights.length - 1] : null;
 
   return (
     <>
@@ -50,7 +57,9 @@ export default function ProjectGallery({ images, title }: { images: ProjectImage
           sit in pairs (gently cropped to one shape so pairs line up). Each row wrapper uses `contents`,
           so on phones its images join the grid directly.
           Desktop: the wrappers become flex rows (justified: one height per row, nothing cropped). */}
-      <div className="grid grid-cols-2 gap-2 md:flex md:flex-col md:gap-4">
+      {/* `grid-flow-row-dense` lets the next upright photo fill the empty half beside an upright that
+          falls between two wide shots, so phones never show a half-empty row. */}
+      <div className="grid grid-flow-row-dense grid-cols-2 gap-2 md:flex md:flex-col md:gap-4">
         {rows.map((row, ri) => {
           // An under-filled last row keeps the same image scale by leaving empty space at the end.
           const isLast = ri === rows.length - 1;
@@ -59,7 +68,8 @@ export default function ProjectGallery({ images, title }: { images: ProjectImage
             <div key={ri} className="contents md:flex md:flex-row md:gap-4">
               {row.items.map(({ img, index }) => {
                 const ar = img.w / img.h;
-                const wide = ar >= 1.15;
+                const wide = ar >= WIDE;
+                const full = wide || img.src === loneUpright;
                 const pct = Math.max(20, Math.round((ar / Math.max(row.sum, 2.2)) * 92));
                 return (
                   <button
@@ -70,7 +80,7 @@ export default function ProjectGallery({ images, title }: { images: ProjectImage
                     data-cursor="View"
                     style={{ ["--ar" as string]: ar }}
                     className={`group relative block w-full overflow-hidden bg-ink/5 md:w-auto md:aspect-[var(--ar)] md:[flex:var(--ar)_1_0] ${
-                      wide ? "col-span-2 aspect-[var(--ar)]" : "aspect-[4/5]"
+                      full ? "col-span-2 aspect-[var(--ar)]" : "aspect-[4/5]"
                     }`}
                   >
                     <Image
@@ -80,7 +90,7 @@ export default function ProjectGallery({ images, title }: { images: ProjectImage
                       fill
                       priority={index === 0}
                       style={{ objectPosition: img.position }}
-                      sizes={`(min-width: 768px) ${pct}vw, ${wide ? "100vw" : "50vw"}`}
+                      sizes={`(min-width: 768px) ${pct}vw, ${full ? "100vw" : "50vw"}`}
                       className="object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                     />
                   </button>
