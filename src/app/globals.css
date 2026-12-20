@@ -48,6 +48,15 @@
   }
 }
 
+/*
+  `on-photo:` applies while the page has a full-bleed photo under the navbar (the home hero marks
+  itself with data-nav-light). Pure CSS, so the navbar is the right colour from the first frame on
+  every page, including the very first HTML, with no flash while the page loads.
+  The `:not(...)` part: after you leave a page Next.js keeps it mounted but hidden (React sets an
+  inline `display: none !important` on it), so a hidden home page must not count.
+*/
+@custom-variant on-photo (:where(body:has([data-nav-light]:not([style*="display: none"] *))) &);
+
 /* Repeat visit in the same session: never show the loader (set by the inline script in layout.tsx). */
 html.loader-seen .site-loader {
   display: none;

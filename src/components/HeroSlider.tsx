@@ -44,6 +44,8 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
 
   return (
     <section
+      // Tells the navbar (via CSS, see `on-photo` in globals.css) to switch to its white version.
+      data-nav-light
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
       className="relative h-svh w-full touch-pan-y overflow-hidden bg-ink text-white"
